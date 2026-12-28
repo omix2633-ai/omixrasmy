@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omix | اکوسیستم تکنولوژی ایرانی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--bg:#000;--blue:#3b82f6;--violet:#7c3aed;--text:#f6e7d0;--card:#0f0a19;--line:#f6e7d022;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:9;background:#05020ae6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:1.4rem}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:24px}
+nav a:hover,footer a:hover{color:var(--blue)}
+.btn{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:8px 20px;background:none;color:var(--text);font:inherit;cursor:pointer;transition:.25s}
+.btn:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 6px 24px #3b82f655}
+.primary{background:linear-gradient(135deg,#2563eb,var(--violet));border:0;color:#fff}
+#menu{display:none}
+.hero{text-align:center;padding:110px 0;background:radial-gradient(circle at 80% 20%,#3b82f640,transparent 45%),radial-gradient(circle at 15% 80%,#7c3aed45,transparent 45%)}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.4;font-weight:800}
+.hero p{font-size:clamp(1rem,2.5vw,1.3rem);margin:18px auto 32px;max-width:36em}
+section{padding:72px 0}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:.3s}
+.card:hover{transform:scale(1.03);border-color:var(--violet);background:#181029}
+.card i{font-size:1.8rem;color:var(--blue)}
+.card h3{margin:10px 0 4px}
+.card p{margin-bottom:16px}
+.about{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:center}
+.team{font-size:5rem;text-align:center;color:var(--violet)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-block:1px solid var(--line);padding:40px 0;gap:10px}
+.stats b{display:block;font-size:clamp(2rem,6vw,3.2rem);color:var(--blue)}
+.store{background:linear-gradient(135deg,#3b82f622,#7c3aed33);border-radius:20px;padding:44px 24px;text-align:center}
+.store p{margin-bottom:20px}
+form{display:grid;gap:12px}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit}
+footer{border-top:1px solid var(--line);padding:32px 0;text-align:center}
+footer div{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+dialog{margin:auto;background:var(--card);color:var(--text);border:1px solid var(--violet);border-radius:16px;padding:28px;width:min(360px,90%);text-align:center}
+dialog::backdrop{background:#000b}
+@media(max-width:760px){
+#menu{display:block}
+nav{display:none;order:3;width:100%;flex-direction:column;gap:6px;padding-bottom:14px}
+nav.open{display:flex}
+.about{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr}
+.hero{padding:70px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.split{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;text-align:right}
+.split>div>p{margin-inline:0}
+.orbit{position:relative;width:min(380px,100%);aspect-ratio:1;margin:auto}
+.ring{position:absolute;inset:8%;border:1px dashed #7c3aed88;border-radius:50%}
+.core{position:absolute;inset:32%;display:grid;place-items:center;border-radius:50%;background:#000;font-weight:800;font-size:1.8rem;color:#fff;box-shadow:0 0 60px #7c3aed,0 0 110px #3b82f688}
+.planet{position:absolute;width:58px;height:58px;translate:-50% -50%;border-radius:50%;border:1px solid var(--blue);background:var(--card);color:var(--text);font-size:1.3rem;cursor:pointer;transition:.25s}
+.planet:hover,.planet:focus-visible{scale:1.2;background:var(--violet)}
+#info{text-align:center;min-height:4em;margin:12px auto 0!important;font-size:1rem!important}
+.tools{display:grid;gap:12px;margin-bottom:22px}
+#tabs{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.split{grid-template-columns:1fr;text-align:center}.split>div>p{margin-inline:auto}}
+#prog{position:fixed;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--violet),var(--blue));z-index:10}
+.hero{position:relative;isolation:isolate;min-height:calc(100vh - 70px);display:grid;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(#000,transparent 75%)}
+#cards .card{background:radial-gradient(240px at var(--x,50%) var(--y,-100%),#7c3aed40,transparent),var(--card)}
+.addf{grid-template-columns:1fr 2fr auto;margin:20px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800}
+#top{position:fixed;bottom:20px;left:20px;background:var(--card)}
+#top[hidden]{display:none}
+#pr{display:grid;gap:6px;margin-top:12px;max-height:45vh;overflow:auto}
+@media(max-width:760px){.addf{grid-template-columns:1fr}.logo span{display:none}}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6}
+h1{background:linear-gradient(100deg,var(--text),#93c5fd,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ring{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#rf{margin:12px 0}
+#rf[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+.gx{position:relative;overflow:hidden;text-align:center;padding:40px 18px;border-radius:28px;border:1px solid transparent;background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--r),var(--blue),#000,var(--violet),#000,var(--blue)) border-box;animation:r 6s linear infinite}
+@property --r{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes r{to{--r:360deg}}
+.gx h2{font-size:clamp(3.5rem,14vw,7rem);margin:0;line-height:1.3;text-shadow:0 0 40px var(--violet)}
+.orb{width:100px;height:100px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--blue) 30%,var(--violet) 60%,#000 75%);box-shadow:0 0 70px var(--violet);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.12}}
+.modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0}
+.screen{max-width:520px;min-height:230px;margin:0 auto 12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.art{height:140px;margin-top:12px;border-radius:12px;display:grid;place-items:center;font-size:2.5rem;background:radial-gradient(circle at 70% 30%,#fff 0 6%,transparent 20%),linear-gradient(160deg,#000,var(--violet),var(--blue))}
+.mov{background-size:200% 200%;animation:pulse 3s infinite}
+.wave{display:flex;gap:3px;justify-content:center;align-items:center;height:120px;direction:ltr}
+.wave i{width:5px;height:20%;border-radius:4px;background:var(--blue);animation:w .9s ease-in-out infinite alternate}
+@keyframes w{to{height:90%}}
+.type{animation:t 1.5s steps(30)}
+@keyframes t{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.gx,.orb,.mov,.wave i,.type{animation:none}}
+.marq{overflow:hidden;direction:ltr;border-block:1px solid var(--line);padding:16px 0}
+.marq div{display:flex;width:max-content;animation:m 30s linear infinite}
+.marq span{padding:0 28px;white-space:nowrap;font-weight:800}
+@keyframes m{to{translate:-50% 0}}
+#lab .card:hover{transform:none}
+#lab .card{display:grid;gap:12px;align-content:start;min-width:0}
+#pic{width:100%;border-radius:10px}
+#view{width:100%;height:130px;border:0;border-radius:10px;background:#fff}
+#keys{display:flex;gap:4px}
+.key{flex:1;height:120px;border:0;border-radius:0 0 8px 8px;background:var(--text);cursor:pointer;touch-action:manipulation}
+.key:active{background:var(--violet)}
+@media(max-width:900px){nav{gap:14px}}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}}
+body{background-image:radial-gradient(60vw 60vw at 100% 0,#3b82f61c,transparent),radial-gradient(60vw 60vw at 0 60%,#7c3aed1f,transparent);background-attachment:fixed}
+.bar{margin-block:10px;padding:8px 16px;border:1px solid var(--line);border-radius:20px;background:#0b0712cc;width:min(1100px,94%)}
+header{background:none;border:0;backdrop-filter:blur(8px)}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;inset:auto 0 -2px;height:2px;background:var(--blue);scale:0 1;transition:.25s}
+nav a:hover::after{scale:1 1}
+.btn{border-radius:999px}
+.primary{box-shadow:0 8px 30px #7c3aed66}
+section>.wrap>h2{text-align:center;font-weight:800;margin-bottom:36px}
+section>.wrap>h2::after{content:"";display:block;width:64px;height:4px;margin:10px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--violet),var(--blue))}
+.card,details,.team{border-radius:22px;background-color:#0d0916d9;box-shadow:inset 0 1px 0 #ffffff14,0 18px 40px #0008}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 50px #7c3aed44}
+.card>i{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;font-size:1.5rem;color:#fff;background:linear-gradient(135deg,var(--blue),var(--violet))}
+.team{padding:30px;text-align:center;border:1px solid var(--line)}
+.stats{border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,#3b82f614,#7c3aed1f)}
+input:not([type=range]):focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 4px #7c3aed33}
+input[type=range]{padding:0;background:none;border:0;accent-color:var(--violet)}
+::selection{background:var(--violet);color:#fff}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;background:radial-gradient(closest-side,var(--blue),transparent);opacity:.22;top:-20vmax;right:-15vmax;animation:au 18s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(closest-side,var(--violet),transparent);top:35%;right:auto;left:-25vmax;animation-delay:-6s}
+.aurora i:nth-child(3){background:radial-gradient(closest-side,#db2777,transparent);top:auto;bottom:-30vmax;right:20%;opacity:.16;animation-delay:-12s}
+@keyframes au{to{translate:12vmax 10vmax;scale:1.25}}
+.hero{background:none}
+h1{font-size:clamp(2.4rem,7vw,4.8rem);background-size:200%;animation:shine 6s ease-in-out infinite alternate;filter:drop-shadow(0 8px 30px #7c3aed66)}
+@keyframes shine{to{background-position:100%}}
+.orbit::before{content:"";position:absolute;inset:20%;border-radius:50%;background:conic-gradient(var(--blue),var(--violet),#db2777,var(--blue));filter:blur(30px);opacity:.6;animation:spin 8s linear infinite}
+.planet{box-shadow:0 0 22px #3b82f688;animation:float 4s ease-in-out infinite alternate}
+.planet:nth-of-type(even){animation-delay:-2s}
+@keyframes float{to{transform:translateY(-10px)}}
+.card{border:1px solid transparent;background:linear-gradient(#0d0916,#0d0916) padding-box,linear-gradient(145deg,#3b82f6aa,#f6e7d014 45%,#7c3aedaa) border-box}
+#cards .card{background:radial-gradient(260px at var(--x,50%) var(--y,-100%),#7c3aed55,transparent) padding-box,linear-gradient(#0d0916,#0d0916) padding-box,linear-gradient(145deg,#3b82f6aa,#f6e7d014 45%,#7c3aedaa) border-box}
+@media(min-width:1000px){#cards{grid-template-columns:repeat(4,1fr)}#cards .card:first-child{grid-column:span 2}}
+.primary{position:relative;overflow:hidden}
+.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff5 50%,transparent 65%);translate:-100% 0;animation:sw 3.5s infinite}
+@keyframes sw{60%,100%{translate:100% 0}}
+@media(prefers-reduced-motion:reduce){.aurora i,h1,.orbit::before,.planet,.primary::after{animation:none}}
+/* حالت سبک */
+body{background-attachment:scroll}
+header{backdrop-filter:none}
+h1{animation:none;filter:none}
+.orbit::before{animation:none;filter:none;background:radial-gradient(closest-side,#7c3aed88,transparent)}
+.planet,.primary::after,.gx,.orb,.mov{animation:none}
+.card,details,.team{box-shadow:none}
+.wave i{animation-play-state:running}
+@media(max-width:760px){.ring,.marq div{animation:none}.marq{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><div class="wrap bar">
+<a class="logo" href="#home"><svg viewBox="0 0 40 40" role="img" aria-label="لوگوی Omix"><rect width="40" height="40" rx="8" fill="#000"/><path d="M20 6 34 20 20 34 6 20Z M20 13 13 20 20 27 27 20Z" fill="#fff" fill-rule="evenodd"/></svg><span dir="ltr">Omix</span></a>
+<nav id="nav" aria-label="منوی اصلی"><a href="#home">خانه</a><a href="#grax">Grax</a><a href="#products">محصولات</a><a href="#about">درباره ما</a><a href="#lab">آزمایشگاه</a><a href="#store">فروشگاه</a><a href="#contact">تماس با ما</a></nav>
+<div><button class="btn" id="find" aria-label="جستجوی سریع"><i class="fa-solid fa-magnifying-glass"></i></button> <button class="btn" id="auth">ورود / ثبت‌نام</button> <button class="btn" id="menu" aria-label="باز کردن منو" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
+</div></header>
+
+<main>
+<div class="hero" id="home"><div class="wrap split">
+<div><h1>به اکوسیستم Omix خوش آمدید</h1>
+<p>برنامه‌نویسی برای همه، بدون محدودیت، بدون واترمارک، رایگان</p>
+<a class="btn primary" href="#products">شروع کنید</a> <a class="btn" href="#about">داستان Omix</a></div>
+<div><div class="orbit" id="orbit"><div class="ring"></div><div class="core" dir="ltr">Omix</div></div>
+<p id="info" aria-live="polite">روی هر سیاره بزنید تا آن را بشناسید.</p></div>
+</div></div>
+
+<section id="grax"><div class="wrap"><div class="gx">
+<div class="orb" aria-hidden="true"></div>
+<h2 dir="ltr">Grax</h2>
+<p>هوش مصنوعی چندوجهی Omix: ببین، بساز، بشنو و جستجو کن.</p>
+<div class="modes" id="modes"></div>
+<div class="screen"><p id="ask"></p><div id="out2"></div></div>
+<small>بنر نمایشی؛ Grax در این صفحه چیزی تولید نمی‌کند.</small>
+</div></div></section>
+
+<section id="products"><div class="wrap"><h2>محصولات Omix</h2><div class="tools"><input id="q" type="search" placeholder="جستجوی محصول…" aria-label="جستجوی محصول"><div id="tabs"></div></div><div class="grid" id="cards"></div></div></section>
+
+<section id="about"><div class="wrap about">
+<div><h2>درباره Omix</h2>
+<p>Omix را یک نفر ساخته است: <strong>امیرحسین عسکری</strong>.</p>
+<p>مسیری که از یک خیانت شروع شد و به ساختن یک اکوسیستم کامل تکنولوژی رسید: زبان برنامه‌نویسی، سیستم‌عامل، هوش مصنوعی و فروشگاه.</p>
+<p>هدف: کمک به ایران برای عبور از تحریم‌ها و رسیدن به خودکفایی تکنولوژیک.</p></div>
+<div class="team"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i><h3>امیرحسین عسکری</h3><p>سازنده Omix</p></div>
+</div></section>
+
+<!-- اعداد نمونه‌اند؛ مقدار data-n را با آمار واقعی عوض کنید -->
+<div class="wrap stats" aria-label="آمار نمونه">
+<div><b data-n="1000">۰</b>کاربر</div>
+<div><b data-n="150">۰</b>پروژه</div>
+<div><b data-n="5">۰</b>مدل هوش مصنوعی</div>
+</div>
+
+<div class="marq" aria-hidden="true"><div dir="ltr"></div></div>
+<section id="lab"><div class="wrap"><h2>آزمایشگاه Omix</h2><div class="grid">
+<div class="card"><h3>ویرایشگر عکس (بدون واترمارک)</h3>
+<input type="file" id="file" accept="image/*" aria-label="انتخاب عکس"><canvas id="pic" hidden></canvas>
+<label>روشنایی<input type="range" id="br" min="50" max="150" value="100"></label>
+<label>کنتراست<input type="range" id="co" min="50" max="150" value="100"></label>
+<label>سیاه‌وسفید<input type="range" id="gr" min="0" max="100" value="0"></label>
+<button class="btn" id="save" disabled>دانلود عکس</button></div>
+<div class="card"><h3>زمین بازی کد (HTML)</h3>
+<textarea id="code" rows="7" dir="ltr" aria-label="کد HTML">&lt;h2 style="color:purple"&gt;Hello Omix&lt;/h2&gt;
+&lt;button onclick="this.textContent='OK'"&gt;Run&lt;/button&gt;</textarea>
+<iframe id="view" sandbox="allow-scripts" title="پیش‌نمایش کد"></iframe></div>
+<div class="card"><h3>پیانوی Omix</h3><div id="keys" dir="ltr"></div></div>
+<div class="card"><h3>یادداشت من</h3><textarea id="note" rows="6" placeholder="ایده‌ات را بنویس…" aria-label="یادداشت"></textarea><p id="cnt"></p></div>
+</div></div></section>
+
+<section id="store"><div class="wrap"><h2>Omix Store</h2>
+<p>مثل GitHub برای پروژه‌های ایرانی. این نسخه‌ی نمایشی است و پروژه‌ها فقط در مرورگر خودتان ذخیره می‌شوند.</p>
+<form id="add" class="addf"><input name="n" required maxlength="40" placeholder="نام پروژه" aria-label="نام پروژه"><input name="d" required maxlength="100" placeholder="توضیح کوتاه" aria-label="توضیح کوتاه"><button class="btn primary">افزودن پروژه</button></form>
+<div class="grid" id="repos"></div></div></section>
+
+<section id="faq"><div class="wrap" style="max-width:720px"><h2>پرسش‌های پرتکرار</h2>
+<details><summary>آیا ابزارهای Omix رایگان‌اند؟</summary><p>شعار ما رایگان بودن، بدون محدودیت و بدون واترمارک است.</p></details>
+<details><summary>سازنده Omix کیست؟</summary><p>امیرحسین عسکری.</p></details>
+<details><summary>Orix بر چه پایه‌ای است؟</summary><p>بر پایه لینوکس.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap" style="max-width:600px"><h2>تماس با ما</h2>
+<form id="form">
+<label>نام<input name="name" required></label>
+<label>ایمیل<input name="email" type="email" required dir="ltr"></label>
+<label>پیام<textarea name="msg" rows="4" required></textarea></label>
+<button class="btn primary">ارسال پیام</button>
+</form>
+<p style="margin-top:18px">ایمیل: <a dir="ltr" href="mailto:omix2633@gmail.com">omix2633@gmail.com</a><br>کانال ما در بله: به‌زودی</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><button class="btn" id="share">اشتراک‌گذاری سایت</button><button class="btn" id="copy">کپی ایمیل</button><button class="btn" id="hue">تغییر رنگ</button></div><p id="fs" role="status"></p>
+<div><a href="#" data-soon="قوانین">قوانین</a><a href="#" data-soon="حریم خصوصی">حریم خصوصی</a><a href="#contact">پشتیبانی</a></div>
+<!-- href="#" را با نشانی صفحه‌های خود جایگزین کنید و data-soon را بردارید -->
+<div><a href="#" data-soon="بله"><i class="fa-solid fa-paper-plane"></i> بله</a><a href="#" data-soon="اینستاگرام"><i class="fa-brands fa-instagram"></i> اینستاگرام</a></div>
+<p>© ۱۴۰۵ Omix. تمامی حقوق محفوظ است.</p>
+</div></footer>
+
+<button class="btn" id="top" aria-label="بازگشت به بالا"><i class="fa-solid fa-arrow-up"></i></button>
+<dialog id="pal"><input id="pq" placeholder="نام محصول یا بخش…" aria-label="جستجوی سریع"><div id="pr"></div></dialog>
+<dialog id="reg"><h3 id="rt"></h3><form id="rf"><input name="n" required maxlength="30" placeholder="نام" aria-label="نام"><input name="e" type="email" required placeholder="ایمیل" aria-label="ایمیل" dir="ltr"><button class="btn primary">ثبت‌نام</button></form><p id="rs" role="status"></p><button class="btn" id="bell">فعال‌کردن اعلان</button> <button class="btn" id="out">خروج</button> <button class="btn" id="rx">بستن</button></dialog>
+<dialog id="dlg"><h3></h3><p id="msg"></p><form method="dialog"><button class="btn">بستن</button></form></dialog>
+
+<script>
+const $=s=>document.querySelector(s), dlg=$('#dlg');
+const show=(t,m)=>{dlg.querySelector('h3').textContent=t;$('#msg').textContent=m;dlg.showModal()};
+const P=[
+['fa-code','C**','زبان برنامه‌نویسی اختصاصی Omix.','توسعه'],
+['fa-laptop-code','C** Studio','محیط توسعه زبان C**.','توسعه'],
+['fa-desktop','Orix','سیستم‌عامل بر پایه لینوکس.','سیستم'],
+['fa-brain','Grax Solver','هوش مصنوعی چندوجهی: متن، تصویر، ویدیو، آهنگ و گفتگوی صوتی.','هوش مصنوعی'],
+['fa-wand-magic-sparkles','Omini','دستیار هوشمند Omix.','هوش مصنوعی'],
+['fa-robot','Omini Bot','ربات دستیار Omini.','هوش مصنوعی'],
+['fa-store','Omix Store','مثل GitHub برای پروژه‌ها.','سیستم'],
+['fa-image','Ediox','ویرایشگر تصویر.','ابزار'],
+['fa-mobile-screen','APK Editor','ابزار ویرایش فایل APK.','ابزار'],
+['fa-cube','OKX','از ابزارهای Omix.','ابزار'],
+['fa-cubes','OKL','از ابزارهای Omix.','ابزار']];
+let cat='همه';
+function draw(){
+const q=$('#q').value.trim().toLowerCase();
+const list=P.filter(p=>(cat==='همه'||p[3]===cat)&&(p[1]+p[2]).toLowerCase().includes(q));
+$('#cards').innerHTML=list.map(([i,n,t])=>`<article class="card"><i class="fa-solid ${i}" aria-hidden="true"></i><h3><bdi dir="ltr">${n}</bdi></h3><p>${t}</p><button class="btn" data-name="${n}" data-text="${t}">بیشتر بدانید</button></article>`).join('')||'<p>محصولی پیدا نشد. عبارت دیگری بنویسید.</p>';
+}
+['همه','توسعه','هوش مصنوعی','سیستم','ابزار'].forEach(c=>{
+const b=document.createElement('button');b.className='btn'+(c===cat?' primary':'');b.textContent=c;
+b.onclick=()=>{cat=c;[...$('#tabs').children].forEach(x=>x.classList.toggle('primary',x===b));draw()};
+$('#tabs').append(b)});
+$('#q').oninput=draw;draw();
+
+const planets=P.filter(p=>['C**','Orix','Grax Solver','Omix Store','Omini','Ediox'].includes(p[1]));
+planets.forEach(([i,n,t],k)=>{
+const b=document.createElement('button'),a=k/planets.length*2*Math.PI;
+b.className='planet';b.setAttribute('aria-label',n);
+b.style.left=50+42*Math.cos(a)+'%';b.style.top=50+42*Math.sin(a)+'%';
+b.innerHTML=`<i class="fa-solid ${i}"></i>`;
+b.onclick=()=>$('#info').innerHTML=`<strong><bdi>${n}</bdi></strong>: ${t}`;
+$('#orbit').append(b)});
+
+document.addEventListener('click',e=>{
+const b=e.target.closest('[data-name],[data-soon]');
+if(!b)return;
+e.preventDefault();
+if(b.dataset.name)show(b.dataset.name,b.dataset.text);
+else show(b.dataset.soon,'این بخش به‌زودی فعال می‌شود.');
+});
+
+const nav=$('#nav'),menu=$('#menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded',false)};
+
+$('#form').onsubmit=e=>{
+e.preventDefault();
+const f=new FormData(e.target);
+location.href=`mailto:omix2633@gmail.com?subject=${encodeURIComponent('پیام از '+f.get('name'))}&body=${encodeURIComponent(f.get('msg')+'\n\n'+f.get('email'))}`;
+};
+
+const io=new IntersectionObserver(es=>es.forEach(({isIntersecting,target})=>{
+if(!isIntersecting)return;
+io.unobserve(target);
+const n=+target.dataset.n,start=performance.now();
+requestAnimationFrame(function step(t){
+const p=Math.max(0,Math.min((t-start)/1500,1));
+target.textContent='+'+Math.round(n*p).toLocaleString('fa-IR');
+if(p<1)requestAnimationFrame(step);
+});
+}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>io.observe(el));
+
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let repos;
+try{repos=JSON.parse(localStorage.getItem('omix-repos'))}catch{}
+repos=repos||[{n:'پروژه نمونه C**',d:'یک نمونه برای نمایش فروشگاه',s:0},{n:'پوسته نمونه Orix',d:'یک نمونه برای نمایش فروشگاه',s:0}];
+function store(){
+try{localStorage.setItem('omix-repos',JSON.stringify(repos))}catch{}
+$('#repos').innerHTML=repos.map((r,i)=>`<article class="card"><h3><bdi>${esc(r.n)}</bdi></h3><p>${esc(r.d)}</p><button class="btn" data-star="${i}" aria-pressed="${!!r.s}"><i class="fa-${r.s?'solid':'regular'} fa-star"></i> ${r.s?'ستاره دادید':'ستاره'}</button></article>`).join('');
+}
+$('#repos').onclick=e=>{const b=e.target.closest('[data-star]');if(!b)return;const r=repos[b.dataset.star];r.s=r.s?0:1;store()};
+$('#add').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);repos.unshift({n:f.get('n'),d:f.get('d'),s:0});e.target.reset();store()};
+store();
+
+const pal=$('#pal'),items=[...P.map(p=>[p[1],()=>show(p[1],p[2])]),...[['محصولات','#products'],['فروشگاه','#store'],['درباره ما','#about'],['پرسش‌ها','#faq'],['تماس','#contact']].map(([n,h])=>[n,()=>location.hash=h])];
+function find(){
+const q=$('#pq').value.toLowerCase();
+$('#pr').replaceChildren(...items.filter(x=>x[0].toLowerCase().includes(q)).map(([n,go])=>{const b=document.createElement('button');b.className='btn';b.innerHTML=`<bdi>${n}</bdi>`;b.onclick=()=>{pal.close();go()};return b}));
+}
+const openPal=()=>{if(pal.open||dlg.open)return;$('#pq').value='';find();pal.showModal()};
+$('#find').onclick=openPal;$('#pq').oninput=find;
+$('#pq').onkeydown=e=>{if(e.key==='Enter')$('#pr button')?.click()};
+pal.onclick=e=>{if(e.target===pal)pal.close()};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();openPal()}});
+
+addEventListener('scroll',()=>{
+const h=document.documentElement;
+$('#prog').style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%';
+$('#top').hidden=scrollY<500;
+});
+$('#top').hidden=true;$('#top').onclick=()=>scrollTo({top:0});
+$('#cards').onpointermove=e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')};
+
+const reg=$('#reg');
+let user=null;try{user=JSON.parse(localStorage.getItem('omix-user'))}catch{}
+const say=t=>$('#rs').textContent=t;
+function paint(){
+$('#auth').textContent=user?user.n:'ورود / ثبت‌نام';
+$('#rt').textContent=user?'سلام '+user.n:'ساخت حساب Omix';
+$('#rf').hidden=!!user;$('#out').hidden=$('#bell').hidden=!user;
+}
+const sw='serviceWorker' in navigator?navigator.serviceWorker.register('sw.js').catch(()=>null):Promise.resolve(null);
+async function notify(){
+if(!('Notification' in window))return say('این مرورگر اعلان را پشتیبانی نمی‌کند.');
+const p=await Notification.requestPermission();
+if(p!=='granted')return say('اجازه‌ی اعلان داده نشد. از تنظیمات سایت در مرورگر می‌توانید آن را فعال کنید.');
+const r=await sw;
+if(!r)return say('برای اعلان، سایت باید روی HTTPS باشد و sw.js کنار آن قرار بگیرد.');
+await navigator.serviceWorker.ready;
+await r.showNotification('به Omix خوش آمدید',{body:user.n+' عزیز، ثبت‌نام شما انجام شد.',dir:'rtl',lang:'fa',vibrate:[100,50,100]});
+say('اعلان فرستاده شد.');
+}
+$('#auth').onclick=()=>{say('');paint();reg.showModal()};
+$('#rf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);user={n:f.get('n'),e:f.get('e')};try{localStorage.setItem('omix-user',JSON.stringify(user))}catch{}paint();say('ثبت‌نام انجام شد.');notify()};
+$('#bell').onclick=notify;
+$('#out').onclick=()=>{user=null;try{localStorage.removeItem('omix-user')}catch{}paint();say('')};
+$('#rx').onclick=()=>reg.close();
+paint();
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const bars=n=>'<div class="wave">'+Array.from({length:n},(_,i)=>`<i style="animation-delay:-${i%9/8}s"></i>`).join('')+'</div>';
+const M=[
+['متن','یک متن معرفی برای Omix بنویس','<p class="type">Omix؛ جایی که ایده‌ها به کد تبدیل می‌شوند.</p>'],
+['عکس','شهری آینده‌نگر در شب','<div class="art"></div>'],
+['ویدیو','پرواز بر فراز کهکشان','<div class="art mov"><i class="fa-solid fa-play"></i></div>'],
+['آهنگ','یک آهنگ آرام الکترونیک',bars(32)],
+['جستجو','سیستم‌عامل Orix چیست؟','<p class="type">Orix سیستم‌عامل Omix بر پایه لینوکس است.</p>'],
+['گفتگوی صوتی','سلام Grax!',bars(14)]];
+let cur=0,auto;
+function mode(i){
+cur=i;$('#ask').textContent='› '+M[i][1];$('#out2').innerHTML=M[i][2];
+[...$('#modes').children].forEach((b,k)=>{b.classList.toggle('primary',k===i);b.setAttribute('aria-pressed',k===i)});
+}
+M.forEach((m,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=m[0];b.onclick=()=>{clearInterval(auto);mode(i)};$('#modes').append(b)});
+mode(0);
+if(!still)auto=setInterval(()=>mode((cur+1)%M.length),4000);
+
+const tell=t=>$('#fs').textContent=t;
+async function copy(t){try{await navigator.clipboard.writeText(t);tell('کپی شد.')}catch{tell(t)}}
+$('#copy').onclick=()=>copy('omix2633@gmail.com');
+$('#share').onclick=()=>navigator.share?navigator.share({title:'Omix',url:location.href}).catch(()=>{}):copy(location.href);
+let h=0;
+const tint=()=>{document.body.style.setProperty('--blue',`hsl(${217+h} 91% 60%)`);document.body.style.setProperty('--violet',`hsl(${262+h} 83% 58%)`)};
+try{h=+localStorage.getItem('omix-hue')||0}catch{}
+tint();
+$('#hue').onclick=()=>{h=(h+70)%360;tint();try{localStorage.setItem('omix-hue',h)}catch{}};
+
+const track=$('.marq div');track.innerHTML=P.map(p=>`<span><i class="fa-solid ${p[0]}"></i> ${p[1]}</span>`).join('').repeat(2);
+
+const pic=$('#pic'),pc=pic.getContext('2d'),img=new Image();
+function render(){if(!img.width)return;const k=Math.min(1,1600/img.width);pic.width=img.width*k;pic.height=img.height*k;
+pc.filter=`brightness(${$('#br').value}%) contrast(${$('#co').value}%) grayscale(${$('#gr').value}%)`;pc.drawImage(img,0,0,pic.width,pic.height)}
+img.onload=()=>{pic.hidden=false;$('#save').disabled=false;render()};
+$('#file').onchange=e=>{if(e.target.files[0])img.src=URL.createObjectURL(e.target.files[0])};
+['br','co','gr'].forEach(id=>$('#'+id).oninput=render);
+$('#save').onclick=()=>{const a=document.createElement('a');a.download='omix.png';a.href=pic.toDataURL();a.click()};
+
+const run=()=>$('#view').srcdoc=$('#code').value;$('#code').oninput=run;run();
+
+let ac;
+[262,294,330,349,392,440,494,523].forEach((f,i)=>{const b=document.createElement('button');b.className='key';b.setAttribute('aria-label','نت '+(i+1));
+b.onpointerdown=b.onclick=e=>{if(e.type==='click'&&e.detail)return;ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.8);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.8)};
+$('#keys').append(b)});
+
+const note=$('#note'),count=()=>$('#cnt').textContent=note.value.length.toLocaleString('fa-IR')+' نویسه';
+try{note.value=localStorage.getItem('omix-note')||''}catch{}count();
+note.oninput=()=>{count();try{localStorage.setItem('omix-note',note.value)}catch{}};
+
+if(!still){const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,translate:'0 40px'},{opacity:1,translate:'0 0'}],{duration:700,easing:'ease-out'});rv.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('section>.wrap').forEach(el=>rv.observe(el))}
+
+if(!still&&matchMedia('(hover:hover)').matches){
+const box=$('#cards');
+box.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();
+c.style.transform=`perspective(700px) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) translateY(-6px)`});
+box.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+}
+</script>
+</body>
+</html>
